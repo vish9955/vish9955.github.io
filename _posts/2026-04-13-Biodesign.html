@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<h2>Spending Tracking</h2>
+
+<p>Click on the button below to track your spending!</p>
+
+<button type="button" onclick="myFunction()">Log Spending</button>
+<p>Rankings:</p>
+<p id="demo">No Rankings Yet</p>
+<script>
+const users = new Map();
+let text = "";
+function myFunction() {
+  let person = prompt("Please enter your name");
+  if(person == null){return;}
+  else if(!users.has(person)){
+  	if(confirm(person + " does not exist. Would you like to create a new user?")){
+    users.set(person, 0);
+    }
+  }
+  let money = prompt("Plrease enter the amount of money you spent.")
+  if(money == null){return;}
+  let newamount = users.get(person) + (+ money);
+  if((+ money) == NaN){alert("Your money amount was not a number."); return;}
+  else {users.set(person, newamount);}
+  alert("Your new total is $" + newamount);
+	users.forEach((value, key) => {
+  	text += key + ' spent $' + value;
+  })
+  document.getElementById("demo").innerHTML = text;
+}
+
+</script>
+
+</body>
+</html> 
